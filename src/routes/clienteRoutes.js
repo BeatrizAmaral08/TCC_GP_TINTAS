@@ -9,3 +9,4 @@ clienteRoutes.delete('/:id', clienteController.deletar);
 clienteRoutes.get('/', clienteController.selecionar);
 
 export default clienteRoutes;
+

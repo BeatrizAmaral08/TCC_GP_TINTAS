@@ -1,5 +1,3 @@
-
-
 import { Cliente } from "../models/Cliente.js";
 import { Endereco } from "../models/Endereco.js";
 import { Telefone } from "../models/Telefone.js";
