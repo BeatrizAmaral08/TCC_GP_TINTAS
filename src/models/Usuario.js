@@ -1,86 +1,34 @@
-export class Cliente {
+export class Usuario {
 
     #id;
-    #nome;
-    #cpf;
     #email;
     #senha;
     #dataCad;
 
-
-    // armazena CPFs já cadastrados
-    static cpfsCadastrados = [];
-
-
-    constructor(
-        pNome,
-        pCpf = null,
-        pEmail = null,
-        pSenha = null,
-        pId = null
-    ) {
+    constructor(pEmail, pSenha, pId = null) {
 
         this.id = pId;
-        this.nome = pNome;
-        this.cpf = pCpf;
         this.email = pEmail;
         this.senha = pSenha;
         this.#dataCad = new Date();
 
     }
 
-
-    // GET E SET
-
     get id() {
         return this.#id;
     }
-
     set id(value) {
+
         this.#validarId(value);
         this.#id = value;
-    }
-
-
-    get nome() {
-        return this.#nome;
-    }
-
-    set nome(value) {
-
-        this.validarNome(value);
-
-        this.#nome = value.trim();
 
     }
-
-
-    get cpf() {
-        return this.#cpf;
-    }
-
-    set cpf(value) {
-
-        const cpfLimpo = value.replace(/\D/g, '');
-
-        this.#cpf = cpfLimpo;
-
-
-        if (!Cliente.cpfsCadastrados.includes(cpfLimpo)) {
-
-            Cliente.cpfsCadastrados.push(cpfLimpo);
-
-        }
-
-    }
-
-
-    // NOVO - EMAIL
 
     get email() {
-        return this.#email;
-    }
 
+        return this.#email;
+
+    }
 
     set email(value) {
 
@@ -94,14 +42,11 @@ export class Cliente {
 
     }
 
-
-
-    // NOVO - SENHA
-
     get senha() {
-        return this.#senha;
-    }
 
+        return this.#senha;
+
+    }
 
     set senha(value) {
 
@@ -117,35 +62,11 @@ export class Cliente {
 
     }
 
-
-
     get dataCad() {
 
         return this.#dataCad;
 
     }
-
-
-
-    validarNome(value) {
-
-        if (
-            !value ||
-            value.trim().length < 3 ||
-            value.trim().length > 100
-        ) {
-
-            throw new Error(
-                'Nome deve ter entre 3 e 100 caracteres'
-            );
-
-        }
-
-        return true;
-
-    }
-
-
 
     #validarId(value) {
 
@@ -156,24 +77,18 @@ export class Cliente {
         ) {
 
             throw new Error(
-                'Verifique o ID informado'
+                "Verifique o ID informado"
             );
 
         }
 
     }
 
-
-
     static criar(dados) {
 
-        return new Cliente(
-
-            dados.nome,
-            dados.cpf,
+        return new Usuario(
             dados.email,
             dados.senha
-
         );
 
     }
