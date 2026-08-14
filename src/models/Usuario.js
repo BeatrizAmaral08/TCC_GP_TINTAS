@@ -21,7 +21,6 @@ export class Usuario {
 
         this.#validarId(value);
         this.#id = value;
-
     }
 
     get email() {
@@ -37,7 +36,6 @@ export class Usuario {
             throw new Error("E-mail inválido");
 
         }
-
         this.#email = value.toLowerCase();
 
     }
@@ -47,7 +45,6 @@ export class Usuario {
         return this.#senha;
 
     }
-
     set senha(value) {
 
         if (!value || value.length < 6) {
